@@ -1,0 +1,28 @@
+This page is intended to help users use classes that are inheriting or using LargeResource and SCPLargeResource class.
+
+# Large Resource
+
+## Why LargeResource? 
+Large Resource class is used for downloading large resources across Podium library. Idea is that a resource should be downloaded when user tries to use the class that has a remote large resource and that it is downloaded only if it doesn't exists on local computer.
+Location where resources are expected is defined by LargeResource.BASE_RESOURCE_DIR location. 
+
+# SCP Large Resource
+
+## Why SCPLargeResource?
+SCPLargeResource class is used to download resources by using sftp which may require for user to authenticate on download server. Resources are downloaded if the user t Example of SCPLargeResource classes is CroatianLemmatizer whose files are located on TakeLab djurdja server.
+
+## Example of configuring SCPLargeResource class
+Classes that use SCPLargeResource accept keyword arguments that are defined in attributes of SCPLargeResource class.
+
+Explanation of all SCPLargeResource specific keyword arguments (other keyword arguments are inherited from LargeResource class):
+* SCP_USER_KEY - username on download server
+* SCP_PASS_KEY - remote host password or passphrase if used in private key
+* SCP_PRIVATE_KEY - defines location for private key, on linux OS it can be optional if the key is in default location
+
+Example of initializing CroatianLemmatizer hook: 
+```
+get_croatian_lemmatizer_hook(**{
+                SCPDownloader.PASSWORD_KEY: "passphrase",
+                SCPDownloader.PRIVATE_KEY_FILE_KEY: "ssh_file_location",
+                SCPDownloader.USER_NAME_KEY: "username"}
+```

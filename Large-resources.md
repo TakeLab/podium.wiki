@@ -6,6 +6,13 @@ This page is intended to help users use classes that are inheriting or using Lar
 Large Resource class is used for downloading large resources across Podium library. Idea is that a resource should be downloaded when user tries to use the class that has a remote large resource and that it is downloaded only if it doesn't exists on local computer.
 Location where resources are expected is defined by LargeResource.BASE_RESOURCE_DIR location. 
 
+## Example of setting up large resources location
+User is expected to define his large resource location before he starts using large resource classes. Recommended location is at the beggining of the program main. Default location for large resources is project root location, but we recommend for user to use one location on a system so that resources are downloaded one time for multiple projects or a directory inside the project so that it doesn't contaminate project structure. 
+
+Example of setting up large resource dir:
+``` LargeResource.BASE_RESOURCE_DIR = "downloaded_datasets" ```
+Note:  don't forget to import LargeResource class.
+
 # SCP Large Resource
 
 ## Why SCPLargeResource?
@@ -24,5 +31,6 @@ Example of initializing CroatianLemmatizer hook:
 get_croatian_lemmatizer_hook(**{
                 SCPDownloader.PASSWORD_KEY: "passphrase",
                 SCPDownloader.PRIVATE_KEY_FILE_KEY: "ssh_file_location",
-                SCPDownloader.USER_NAME_KEY: "username"}
+                SCPDownloader.USER_NAME_KEY: "username"})
 ```
+Note: don't forget to import SCPDownloader, it is necessary for using keyword constants.

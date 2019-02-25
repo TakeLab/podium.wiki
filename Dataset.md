@@ -1,6 +1,7 @@
 This page is intended to help users use existing and define new dataset classes.
 
 # Dataset class
+Dataset class is a container of examples and fields. 
 
 # Tabular dataset
 

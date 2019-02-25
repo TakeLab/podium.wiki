@@ -1,6 +1,10 @@
 This page is intended to help users use existing and define new dataset classes.
 
+# Dataset class
 
+# Tabular dataset
+
+# Hierarhical dataset
 
 # Storing and loading datasets
 We are using python [pickle](https://docs.python.org/3/library/pickle.html) module for storing and loading dataset.
@@ -16,3 +20,6 @@ Example of loading the dataset.
 with open("dataset.pkl", "rb") as dataset_file:
     loaded_dataset = pickle.load(dataset_file)
 ```
+
+# Dataset examples
+## Pauza_hr dataset

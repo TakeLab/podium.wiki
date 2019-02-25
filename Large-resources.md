@@ -1,4 +1,4 @@
-This page is intended to help users use classes that are inheriting or using LargeResource and SCPLargeResource class.
+This page is intended to help users use classes that are inheriting or using LargeResource and SCPLargeResource class. Examples of such classes are concrete datasets and CroatianLemmatizer.
 
 # Large Resource
 

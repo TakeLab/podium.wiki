@@ -1,9 +1,12 @@
 This page is intended to help users use existing and define new dataset classes.
 
 # Dataset class
-Dataset class is a container of examples and fields. 
+Dataset class is a container for examples and fields. Each base Dataset class is defined as a list of Examples (instances, data rows) and Fields (modalities of data, columns). Every datastorage needs to be mapped to an instance stream.
+
+In case of one file dataset which are in standard format (csv, tsv, json) user can use TabularDataset. If that is not the case or user has a multi-file dataset then the user needs to define his own dataset subclass which maps the data from disk into Examples.
 
 # Tabular dataset
+Tabular dataset is predefined Dataset subclass that is able to load most of standard single file datasets (csv, tsv, json). 
 
 # Hierarhical dataset
 

@@ -25,5 +25,13 @@ with open("dataset.pkl", "rb") as dataset_file:
 # Iterating over data
 To iterate over dataset user should use one of Iterator classes. Detail description on itertating over dataset is avaliable at [Wiki/Iterator](https://github.com/FilipBolt/takepod/wiki/Iterator).
 
+# Adding new dataset
+This chapter will give guidelines on how to add new dataset using podium library.
+1. (optional) If the Dataset is in the unusual format and cannot be easly fitted to use defined basic datasets we recommend creating Dataloader class that would transform your dataset to nicer one, for example into a JSON file containing dataset examples.
+2. Create your dataset class and inherit appropriate dataset from podium (Dataset, TabularDataset, HierarhicalDataset) 
+3. Define fields, vocabs and default processing hooks and add them to method for obtaining default dataset fields.
+4. If there exist default train/test or train/valid/test split add static method for obtaining splits in one tuple. 
+We recommend studying dataset examples before defining new datasets.
+
 # Dataset examples
 ## Pauza_hr dataset

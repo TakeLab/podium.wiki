@@ -1,4 +1,5 @@
-Podium uses standard python module [logging](https://docs.python.org/3.6/library/logging.html) for logging messages. Default podium setting for logging is that all log messages inside podium are logged to stderr at warning or higer level if not configured. More information about logging in python can be found in references.
+Podium uses standard python module [logging](https://docs.python.org/3.6/library/logging.html) for logging messages. Default podium setting for logging is that all log messages inside podium are logged to stderr at warning or higer level if not configured. 
+More information about logging in Python can be found in references.
 
 # Setting up custom logging
 We recommend using configuration file to configure podium logging. 

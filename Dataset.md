@@ -3,8 +3,6 @@ This page is intended to help users use existing and define new dataset classes.
 # Dataset class
 Dataset class is a container for examples and fields. Each base Dataset class is defined as a list of Examples (instances, data rows) and Fields (modalities of data, columns). Every datastorage needs to be mapped to an instance stream.
 
-In case of one file dataset which are in standard format (csv, tsv, json) user can use TabularDataset. If that is not the case or user has a multi-file dataset then the user needs to define his own dataset subclass which maps the data from disk into Examples.
-
 # Tabular dataset
 Tabular dataset is predefined Dataset subclass that is able to load most of standard single file datasets (csv, tsv, json). 
 
@@ -32,6 +30,7 @@ To iterate over dataset user should use one of Iterator classes. Detail descript
 This chapter will give guidelines on how to add new dataset using podium library.
 1. (optional) If the Dataset is in the unusual format and cannot be easly fitted to use defined basic datasets we recommend creating Dataloader class that would transform your dataset to nicer one, for example into a JSON file containing dataset examples.
 2. Create your dataset class and inherit appropriate dataset from podium (Dataset, TabularDataset, HierarhicalDataset) 
+In case of one file dataset which are in standard format (csv, tsv, json) user can use TabularDataset. If that is not the case or user has a multi-file dataset then the user needs to define his own dataset subclass which maps the data from disk into Examples.
 3. Define fields, vocabs and default processing hooks and add them to method for obtaining default dataset fields.
 4. If there exist default train/test or train/valid/test split add static method for obtaining splits in one tuple. 
 We recommend studying dataset examples before defining new datasets.

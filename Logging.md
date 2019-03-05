@@ -68,6 +68,8 @@ logging.config.fileConfig(fname='logging.ini', disable_existing_loggers=False)
 ```
 Where fname defines configuration file name and disable existing loggers is a flag that can disable loggers defined by other functions and third party module loggers.
 
+# Adding logging statements to podium
+In podium we use module level loggers defined by ```_LOGGER = logging.getLogger(__name__)```, developer can add his logger on class level but must be careful, because classes that have logger as a instance variable cannot be pickled unless user defines custom __getstate__ and __setstate__ methods. 
 
 
 # References:

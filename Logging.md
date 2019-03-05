@@ -70,7 +70,10 @@ Where fname defines configuration file name and disable existing loggers is a fl
 
 # Adding logging statements to podium
 In podium we use module level loggers defined by ```_LOGGER = logging.getLogger(__name__)```, developer can add his logger on class level but must be careful, because classes that have logger as a instance variable cannot be pickled unless user defines custom __getstate__ and __setstate__ methods. 
+If you want to remove your log messages from code when running python optimized code read https://logbook.readthedocs.io/en/stable/performance.html.
 
+# Logging while testing
+By default takepod logging while testing in podium is set to allow only critical level messages to show. This is set because we didn't want logs to interfere with test outputs. If you need to see log messages while testing because some of the tests is failing, you can do that by changing file `test/__init__.py` and commenting out or changing line `LOGGER.setLevel(logging.CRITICAL)`
 
 # References:
 1. Python documentation [https://docs.python.org/3.6/library/logging.html](https://docs.python.org/3.6/library/logging.html)

@@ -15,6 +15,9 @@ LargeResource.BASE_RESOURCE_DIR = "downloaded_datasets"
 ```  
 Note:  don't forget to import LargeResource class.
 
+## Creating class that uses or inherits LargeResource
+//TODO
+
 # SCP Large Resource
 
 ## Why SCPLargeResource?

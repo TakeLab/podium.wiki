@@ -16,7 +16,20 @@ LargeResource.BASE_RESOURCE_DIR = "downloaded_datasets"
 Note:  don't forget to import LargeResource class.
 
 ## Creating class that uses or inherits LargeResource
-//TODO
+There are two ways of creating classes that use LargeResource. First way is to inherit LargeResource and to give all parameters with call to super class, for example with following command ``` super(CroatianLemmatizer, self).__init__(**kwargs)```.
+
+In some cases we cannot inherit large resource. Example of such situation is when constructing a concrete dataset class. Base Dataset class expects fields and examples that can be given to the class only when we have data on local machine and therefore LargeResource needs to be called before Dataset constructor and before calling functions to extract examples. In simple words, requirements in concrete dataset classes are that call to the LargeResource constructor is at the beginning of the constructor and the call to Dataset constructor is at the end of class constructor.
+Solution is to just call large resource (we don't need to keep it in instance variable).
+Code example:
+ 
+```
+LargeResource(**{
+            LargeResource.RESOURCE_NAME: PauzaHRDataset.NAME,
+            LargeResource.ARCHIVE: PauzaHRDataset.ARCHIVE_TYPE,
+            LargeResource.URI: PauzaHRDataset.URL})    
+```
+
+Additional note: as large resource classes have defined large resource parameters when adding class to podium it is preffered to define such values as class constants. 
 
 # SCP Large Resource
 

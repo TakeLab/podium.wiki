@@ -14,6 +14,10 @@
 
 ## Numerical values field
 
+## Categorical field
+
+## Binary label field
+
 ## Categorical label field
 
 ## Regression label field

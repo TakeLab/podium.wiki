@@ -8,7 +8,7 @@ Example of one dataset is given below.
 | There is indeed much to complain about this movie version of Molnar's mystical... | 8 |
 | It helps immensely if one is familiar with the culture and time period in which this... | 9 |
 
-Columns __Text__ and __Rating__ represent dataset fields. Dataset field represent one modality of the input data. When creating dataset we need to know how many different columns does each instance of the dataset have. We define each dataset by list of Fields. Each Field is also responsible for (pre, post)-processing that one modality.
+Columns __Text__ and __Rating__ represent dataset fields. Dataset field represent __one modality__ of the input data.   When creating dataset we need to know how many different columns does each instance of the dataset have. We define each dataset by list of Fields. Each Field is also responsible for (pre, post)-processing that one modality.
 
 ## Field class
 

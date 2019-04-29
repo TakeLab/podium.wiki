@@ -22,16 +22,16 @@ Field class constructor accepts the following arguments.
 |-------------|------------|------------|
 | name        | string | Field name, used for referencing data in the dataset. |
 | tokenizer   | string or callable, optional | The tokenizer that is to be used when preprocessing raw data (only if 'tokenize' is True). The user can provide his own tokenizer as a callable object or specify one of the premade tokenizers by a string. The available premade tokenizers are: __'split'__ default str.split(), __'spacy'__ the spacy tokenizer, using the 'en' language model by default (unless the user provides a different 'language' parameter) |
-| language    | string, optional |  |
-| vocab       | [Vocab](https://github.com/FilipBolt/takepod/wiki/Vocabulary), optional |  |
-| tokenize    | boolean, optional  |  |
-| store_as_raw | boolean, optional |  |
-| store_as_tokenized | boolean, optional |  |
-| eager       | boolean, optional |  |
-| custom_numericalize | callable, optional |  |
-| is_target   | boolean, optional |  |
-| fixed_length | int, optional |  |
-| allow_missing_data | boolean, optional |  |
+| language    | string, optional | The language argument for the tokenizer (if necessary, e. g. for spacy). Default is 'en'. |
+| vocab       | [Vocab](https://github.com/FilipBolt/takepod/wiki/Vocabulary), optional | A vocab that this field will update after preprocessing and use to numericalize data. If None, the field won't use a vocab, in which case a custom numericalization function has to be given. Default is None. |
+| tokenize    | boolean, optional  | Whether the data should be tokenized when being preprocessed. If True, the raw data will be run through the pretokenize hooks, tokenized using the tokenizer, run through the posttokenize hooks and then stored in the 'tokenized' part of the example tuple. If True, 'store_as_tokenized' must be False. |
+| store_as_raw | boolean, optional | Whether to store untokenized preprocessed data. If True, the raw data will be run trough the provided pretokenize hooks and stored in the 'raw' part of the example tuple. If True, 'store_as_tokenized' must be False. |
+| store_as_tokenized | boolean, optional | Whether to store the data as tokenized. If True, the raw data will be run through the provided posttokenize hooks and stored in the 'tokenized' part of the example tuple. If True, store_raw and tokenize must be False. |
+| eager       | boolean, optional |  Whether to build the vocabulary online, each time the field preprocesses raw data. |
+| custom_numericalize | callable, optional | The numericalization function that needs to be called to transform data to integers which can be vectorized, or in case of labels to transofrm to class label. If the field doesn't use a vocabulary this arguments needs to be provided. |
+| is_target   | boolean, optional | Whether this field is a target variable. Affects iteration over batches. Default: False. |
+| fixed_length | int, optional | To which length should the field be fixed. If it is not None every example in the field will be truncated or padded to given length. Default: None. |
+| allow_missing_data | boolean, optional | Whether the field allows missing data. In the case 'allow_missing_data' is false and None is sent to be preprocessed, an ValueError will be raised. If 'allow_missing_data' is True, if a None is sent to be preprocessed, it will be stored and later numericalized properly. If the field is sequential the numericalization of a missing data field will be an empty numpy Array, else the numericalization will be a numpy Array containing a single np.Nan ([np.Nan]) Default: False |
 
 The following example represent code for defining fields for PauzaHR dataset. 
 ```
@@ -41,7 +41,10 @@ text = Field(name="Text", vocab=Vocab(), tokenizer='split',
              language="hr", tokenize=True, store_as_raw=False,
              fixed_length=100)
 ```
-Rating field is a target field which describes how to store labels. In PauzaHR dataset we have rating labels from 0 to 5 with increment of 0.5. In this case vocab was used to store all different labels. 
+Rating field is a target field which describes how to store labels. In PauzaHR dataset we have rating labels from 0 to 5 with increment of 0.5. In this case vocab was used to store all different labels. Labels where then numericalized using vocab to values from 0 to 10. You can find more about numericalization in [numericalizaion](https://github.com/FilipBolt/takepod/wiki/Field#numericalization) paragraph.
+Text field is used to store comments text, raw text is not stored and simple python split tokenizer is used to split comments into words. Field length is fixed to 100 tokens and for padding we use vocab default symbols.
+
+Dataset classes should provide ``` get_default_fields ``` static methods for obtaining default fields. It is recommended when using datasets to use such methods and to change returned fields if neccessary.
 
 ### Processing hooks
 

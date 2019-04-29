@@ -21,9 +21,7 @@ Field class constructor accepts the following arguments.
 | __Argument name__    | __Argument type__ | __Description__ |
 |-------------|------------|------------|
 | name        | string | Field name, used for referencing data in the dataset. |
-| tokenizer   | string or callable, optional | The tokenizer that is to be used when preprocessing raw data (only if 'tokenize' is True). The user can provide his own tokenizer as a callable object or specify one of the premade tokenizers by a string. The available premade tokenizers are:
-                - 'split' - default str.split()
-                - 'spacy' - the spacy tokenizer, using the 'en' language model by default (unless the user provides a different 'language' parameter) |
+| tokenizer   | string or callable, optional | The tokenizer that is to be used when preprocessing raw data (only if 'tokenize' is True). The user can provide his own tokenizer as a callable object or specify one of the premade tokenizers by a string. The available premade tokenizers are: - 'split' - default str.split() - 'spacy' - the spacy tokenizer, using the 'en' language model by default (unless the user provides a different 'language' parameter) |
 | language    | string, optional |  |
 | vocab       | [Vocab][https://github.com/FilipBolt/takepod/wiki/Vocabulary], optional |  |
 | tokenize    | boolean, optional  |  |

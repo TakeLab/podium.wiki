@@ -23,6 +23,8 @@ with open("dataset.pkl", "rb") as dataset_file:
     loaded_dataset = pickle.load(dataset_file)
 ```
 
+# Dataset splits
+
 # Iterating over data
 To iterate over dataset user should use one of Iterator classes. Detail description on itertating over dataset is avaliable at [Wiki/Iterator](https://github.com/FilipBolt/takepod/wiki/Iterator).
 

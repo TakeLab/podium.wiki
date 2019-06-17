@@ -50,6 +50,15 @@ Dataset classes should provide ``` get_default_fields ``` static methods for obt
 
 ### Numericalization
 
+# Multioutput Field
+Field that does pretokenization and tokenization once and passes it to its output fields. Output fields are any type of field. The output fields are used only for posttokenization processing (posttokenization hooks and vocab updating). Its main advantage is that it improves performance compared to copying data in multiple fields before preprocessing and tokenization. 
+Typical usecase is when the user wants text and part-of-speech tagging. The preprocessing and tokenization are the same but the post tokenization processing is different. For text field it will be identity mapping and for PoS it would be result of some model tag prediction.
+Second usecase is when the user wants word and character level tokenization in which case pretokenization and word level tokenization are shared but character level has a post processing hook that includes character level tokenizer.
+
+Note: if you want some data source but different preprocessing and/or tokenization you shouldn't use multioutput field but rather give multiple fields to field factory to copy the data from source to given fields. 
+
+![Multioutput field data processing](https://user-images.githubusercontent.com/7013497/59592748-f0eb1600-90f0-11e9-8132-c3201b7af4c7.png)
+
 # Common Field usecases
 
 ## Text field

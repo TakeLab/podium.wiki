@@ -5,9 +5,3 @@ This wiki is the main source of documentation for developers working with (or co
 
 Podium goal is described in next figure.
 ![Podium goal](https://user-images.githubusercontent.com/7013497/59594490-36f5a900-90f4-11e9-8179-811020da571f.png)
-
-# Contents
-1. Data
-1.1 [Dataset](https://github.com/FilipBolt/takepod/wiki/Dataset)
-1.2 [Field](https://github.com/FilipBolt/takepod/wiki/Field)
-1.3 Example

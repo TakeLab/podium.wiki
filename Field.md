@@ -76,5 +76,7 @@ Note: if you want some data source but different preprocessing and/or tokenizati
 ## Reference field
 
 ## Multilabel field
+User should use MultilabelField class that holds the logic for numericalization of multiple fields to multihot encoding. 
 
 ## Already tokenized field
+User should use TokenizedField class that initializes field in a way that it stores the data in tokenized part and ignores raw part.

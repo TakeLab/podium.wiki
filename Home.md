@@ -6,3 +6,22 @@ This wiki is the main source of documentation for developers working with (or co
 Podium goal is described in next figure.  
 
 ![Podium goal](https://user-images.githubusercontent.com/7013497/59594490-36f5a900-90f4-11e9-8179-811020da571f.png)
+
+# Data
+Data part of podium starts with [Dataset](https://github.com/FilipBolt/takepod/wiki/Dataset) definition which is composed by using Examples and [Fields](https://github.com/FilipBolt/takepod/wiki/Field).
+
+Every Field can have it's own vocabulary about which you can find more [here](https://github.com/FilipBolt/takepod/wiki/Vocabulary).
+
+Iteration through dataset is defined by [Iterators](https://github.com/FilipBolt/takepod/wiki/Iterator).
+
+# Preprocessing
+
+# Models
+
+# Hyperparameter optimization
+
+# Validation and statistical tests
+
+# Utilities
+* [Large resource](https://github.com/FilipBolt/takepod/wiki/Large-resources) - if you need to use or make a class that downloads a large resource from a server to takepod resources folder 
+* [Logging](https://github.com/FilipBolt/takepod/wiki/Logging) - if you need good logging from podium modules

@@ -3,3 +3,4 @@ Welcome to TakeLab Podium - Python machine learning library that helps users to 
 
 This wiki is the main source of documentation for developers working with (or contributing to) the [TakeLab Podium](https://github.com/FilipBolt/takepod) project.
 
+![Podium goal](https://user-images.githubusercontent.com/7013497/59594490-36f5a900-90f4-11e9-8179-811020da571f.png)

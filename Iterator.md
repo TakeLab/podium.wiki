@@ -3,3 +3,5 @@ This page is intended to help users use iterator classes for iterating over data
 # Iterator
 
 # BucketIterator
+
+# HierarhicalDatasetIterator

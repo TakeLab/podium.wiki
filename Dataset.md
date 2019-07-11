@@ -6,6 +6,31 @@ Dataset class is a container for examples and fields. Each base Dataset class is
 # Tabular dataset
 Tabular dataset is predefined Dataset subclass that is able to load most of standard single file datasets (csv, tsv, json). 
 
+# Dataset indexing
+The dataset can be indexed in multiple ways.
+
+* **Indexing by integer** will return the example at that index.
+```
+example = dataset[1]
+```
+
+* **Indexing by slice** will return a copy of the dataset containing only examples indexed by the slice.
+```
+new_dataset = dataset[1:20:3]
+```
+
+* **Indexing by iterable** will return a copy of the dataset containing only examples indexed by indices in the iterable
+```
+indices_list = [1, 2, 10, 100]
+new_dataset_1 = dataset[indices_list]
+
+indices_array = numpy.array([1, 2, 3, 10])
+new_dataset_2 = dataset[indices_array]
+
+indices_iterable = range(1,10,2)
+new_dataset_3 = dataset[indices_iterable]
+```
+
 # Hierarhical dataset
 
 # Storing and loading datasets

@@ -12,6 +12,24 @@ for x_batch, y_batch in iterator:
     print(x_batch, y_batch)
 ```
 
+User can obtain current iterator epoch and interation by following attributes
+```
+train_iter.epoch  # current epoch
+train_iter.iterations  # current epoch iteration
+```
+
+# SingleBatchIterator
+Iterator that creates one batch per epoch containing all examples in the dataset. This iterator can be used when the model requires the whole dataset. 
+
+
+Example of obtaining data from the iterator
+```
+X, y = next(iter(SingleBatchIterator(train_set)))
+```
+
 # BucketIterator
+Iterator htat uses a look ahead heuristic to create batch of examples in a way that minimazes the amount of neccessary padding.
+
 
 # HierarhicalDatasetIterator
+Iterator that knows how to iterate over Hierarchical dataset.

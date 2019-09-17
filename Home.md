@@ -22,7 +22,7 @@ Preprocessing utilities are defined as part of the [preproc](https://github.com/
 * [lemmatizers](https://github.com/FilipBolt/takepod/tree/master/takepod/preproc/lemmatizer) -- procedures to determine canonical form of word
 * [stemmers](https://github.com/FilipBolt/takepod/tree/master/takepod/preproc/stemmer) -- procedures to determine the root of a word
 
-Typically, preprocessing is defined as hooks, which are executed when data is loaded
+Typically, preprocessing is defined as hooks, which are executed when data is loaded, either as pretokenize and posttokenize steps. Hooks are attached to [fields](https://github.com/FilipBolt/takepod/blob/master/takepod/storage/field.py)
 
 # Models
 

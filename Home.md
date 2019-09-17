@@ -16,6 +16,14 @@ Iteration through dataset is defined by [Iterators](https://github.com/FilipBolt
 
 # Preprocessing
 
+Preprocessing utilities are defined as part of the [preproc](https://github.com/FilipBolt/takepod/tree/master/takepod/preproc) submodule. Here, one can find some typical natural language processing utilities:
+* tokenizers -- divide a single string into a list of tokens, 
+* stop words lists -- words that are typically omitted when building NLP models
+* [lemmatizers](https://github.com/FilipBolt/takepod/tree/master/takepod/preproc/lemmatizer) -- procedures to determine canonical form of word
+* [stemmers](https://github.com/FilipBolt/takepod/tree/master/takepod/preproc/stemmer) -- procedures to determine the root of a word
+
+Typically, preprocessing is defined as hooks, which are executed when data is loaded
+
 # Models
 
 # Hyperparameter optimization

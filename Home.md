@@ -22,9 +22,11 @@ Preprocessing utilities are defined as part of the [preproc](https://github.com/
 * [lemmatizers](https://github.com/FilipBolt/takepod/tree/master/takepod/preproc/lemmatizer) -- procedures to determine canonical form of word
 * [stemmers](https://github.com/FilipBolt/takepod/tree/master/takepod/preproc/stemmer) -- procedures to determine the root of a word
 
-Typically, preprocessing is defined as hooks, which are executed when data is loaded, either as pretokenize and posttokenize steps. Hooks are attached to [fields](https://github.com/FilipBolt/takepod/blob/master/takepod/storage/field.py)
+Typically, preprocessing is defined as hooks, which are executed when data is loaded, either as pretokenize and posttokenize steps. Hooks are attached to [Fields](https://github.com/FilipBolt/takepod/wiki/Field). 
 
 # Models
+
+Models simply output from input. Thus far, we have focused on Supervised models, which are defined through two methods: ```fit``` and ```predict```, similarly to [scikit-learn](https://github.com/scikit-learn/scikit-learn). Models implementing the `AbstractFrameworkModel` should define how to save and load (weights and parameters), so they can be fine-tuning with additional training or simply used out of the box.  
 
 # Hyperparameter optimization
 

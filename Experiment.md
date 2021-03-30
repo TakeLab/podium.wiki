@@ -1,1 +1,0 @@
-Module that combinines dataset, iteration, transformation to vector representation, model training and prediction.

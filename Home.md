@@ -3,4 +3,4 @@
  TakeLab Podium 
 </h1>
 
-Welcome to TakeLab Podium - Python machine learning library that helps users to accelerate use of natural language processing models. The documentation can be found at http://takelab.fer.hr/podium/
+Welcome to TakeLab Podium - a Python machine learning library that helps users to accelerate use of natural language processing models. Take a look at our documentation at http://takelab.fer.hr/podium/

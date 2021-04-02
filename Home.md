@@ -1,2 +1,6 @@
-![Takelab logo](https://user-images.githubusercontent.com/7013497/59593633-95218c80-90f2-11e9-8150-34ec11b8b565.png)
+<h1>
+<img align="right" width="124" src="https://takelab.fer.hr/podium/_static/podium_logo.svg">
+ TakeLab Podium 
+</h1>
+
 Welcome to TakeLab Podium - Python machine learning library that helps users to accelerate use of natural language processing models. The documentation can be found at http://takelab.fer.hr/podium/
